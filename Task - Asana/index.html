@@ -1,0 +1,450 @@
+%%[
+VAR @nome, @saudacao
+SET @nome = AttributeValue("FirstName")
+IF NOT EMPTY(@nome) THEN
+SET @saudacao = Concat(", ", ProperCase(@nome))
+ELSE
+SET @saudacao = ""
+ENDIF
+]%%
+<!DOCTYPE html ... <!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="opacity: 1;" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <title>Engie</title>
+  <title>Engie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body bgcolor="#ffffff" style="background-color: #ffffff;">
+  <style type="text/css">
+    body {
+      width: 100% !important;
+    }
+
+    body,
+    table,
+    td,
+    a {
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    table td {
+      border-collapse: collapse !important;
+    }
+
+    img {
+      border: 0;
+      height: auto;
+      outline: none;
+      text-decoration: none;
+      max-width: 100%;
+    }
+
+    table {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      -ms-interpolation-mode: bicubic;
+    }
+
+    #outlook a {
+      padding: 0;
+    }
+
+    .ExternalClass {
+      width: 100%;
+    }
+
+    /* tr{
+            border: solid #ff0000 5px;
+            padding: 5px;
+        }
+        td{
+            border: solid #000 5px;
+            padding: 5px;
+        } */
+
+    .ExternalClass,
+    .ExternalClass p,
+    .ExternalClass span,
+    .ExternalClass font,
+    .ExternalClass td,
+    .ExternalClass div {
+      line-height: 100%;
+    }
+
+    .appleLinks a {
+      color: #5b5b5b;
+      text-decoration: none;
+    }
+
+    .outlook-li {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media screen and (min-width: 601px) {
+      .container {
+        width: 640px !important;
+      }
+    }
+
+    @media screen and (max-width: 640px) {
+      .container {
+        width: 100% !important;
+      }
+    }
+
+    @media only screen and (max-width:470px) {
+      img.sm-img {
+        width: 70% !important;
+        max-width: 70% !important;
+      }
+
+      img.sm-img-app {
+        width: 85% !important;
+        max-width: 85% !important;
+      }
+
+      table.m-full {
+        width: 100% !important
+      }
+
+      td.m-center {
+        text-align: center !important;
+      }
+
+      td.m-auto {
+        width: auto !important;
+      }
+
+      td.m-hide {
+        display: none !important;
+      }
+
+      td.coll {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      td.l-padding {
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+      }
+
+      td.ml-padding {
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+      }
+
+      td.nl-padding {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+      }
+
+      td.m-logo {
+        padding-right: 5px !important;
+      }
+
+      td.m-divider {
+        padding: 0 3px !important;
+      }
+
+      td.m-align-b {
+        padding-left: 35px !important;
+      }
+
+      td.m-text {
+        font-size: 10px !important;
+      }
+    }
+  </style>
+
+  <table border="0" cellpadding="0" cellspacing="0"
+    style="table-layout:fixed; background-color:#ffffff; border-collapse: collapse;" width="100%">
+    <tbody>
+      <!-- HEADER -->
+      <tr>
+        <td align="center">
+          <table border="0" cellpadding="0" cellspacing="0" class="container">
+            <tr>
+              <td style="height:15px;"></td>
+            </tr>
+            <tr>
+              <td align="right" style="font-family:Arial, sans-serif; font-size:11px; color:#5b5b5b;">
+                <a href="%%view_email_url%%" target="_blank" style="color:#5b5b5b; text-decoration:none;">
+                  Acesse pelo navegador
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td style="height:15px;"></td>
+            </tr>
+            <tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank">
+                  <img
+                    src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/cd43db7b-ec11-48fe-a0ad-5ca8eb4c8e82.png"
+                    alt="Logo ENGIE" width="90" />
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td style="height:35px;"></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <!-- FIM HEADER -->
+      <!-- INICIO DO CONTEUDO -->
+      <tr>
+        <td align="center">
+          <table>
+            <tbody>
+              <tr>
+                <td align="center">
+                  <a
+                    href="https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/"><img
+                      src="imgs/banner1.png" alt="banner, simule agora"
+                      style="width: 668px; max-width: 668px; min-width: 668px; margin: 17px 0 0 0;">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td align="center">
+          <table align="center" border="0" cellpadding="0" cellspacing="0" class="container"
+            style="width:640px;max-width:640px; min-width: 640px; margin: 0; background-color: #ffffff; border-collapse: collapse;">
+            <tbody>
+              <tr>
+                <td align="center">
+                  <table align="center" border="0" cellpadding="0" cellspacing="0" class="container"
+                    style="width:533px;max-width:533px; min-width: 533px; margin: 0; background-color: #ffffff; border-collapse: collapse;">
+                    <tbody>
+                      <tr style="height: 30px;"></tr>
+                      <tr>
+                        <td align="left">
+                          <div
+                            style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; margin: 0; color: #0E1229;">
+                            Olá%%=v(@saudacao)=%%!
+                          </div>
+                        </td>
+                      </tr>
+                      <tr style="height: 15px;"></tr>
+                      <tr>
+                        <td align="left">
+                          <div
+                            style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; margin: 0; color: #0E1229;">
+                            Na ENGIE, trabalhamos para liderar a transição para uma economia neutra em carbono
+                            com <span style="font-weight: 900;">soluções que unem eficiência e sustentabilidade.</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr style="height: 15px;"></tr>
+                      <tr>
+                        <td align="left">
+                          <div
+                            style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; margin: 0; color: #0E1229;">
+                            Referência <span style="font-weight: 900;">nacional em geração de energia 100% renovável e
+                              com mais de 25 anos de
+                              experiência no setor energético brasileiro,<br></span> estamos presentes no Mercado Livre
+                            de Energia
+                            desde o seu início no país.
+                          </div>
+                        </td>
+                      </tr>
+                      <tr style="height: 15px;"></tr>
+                      <tr>
+                        <td align="left">
+                          <div
+                            style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; margin: 0; color: #0E1229;">
+                            Por isso, ficamos à disposição para acompanhar sua empresa nessa jornada com mais <span
+                              style="font-weight: 900;">segurança
+                              e confiabilidade.</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr style="height: 40px;"></tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td align="center">
+          <table align="center" border="0" cellpadding="0" cellspacing="0" class="container"
+            style="width:640px;max-width:640px; min-width: 640px; margin: 0; background-color: #222B61; border-collapse: collapse;">
+            <tbody>
+              <tr>
+                <td align="center">
+                  <table align="center" border="0" cellpadding="0" cellspacing="0" class="container"
+                    style="width:503px;max-width:503px; min-width: 503px; margin: 0; background-color: #222B61; border-collapse: collapse;">
+                    <tbody>
+                      <tr style="height: 80px;"></tr>
+                      <tr>
+                        <td align="left">
+                          <div
+                            style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 20px; font-weight: 900; line-height: 22px; margin: 0; color: #ffffff;">
+                            Por que o Mercado Livre de Energia é a melhor opção?
+                          </div>
+                          <div
+                            style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 16px; font-weight: 400; line-height: 22px; margin: 0; color: #ffffff;">
+                            No Mercado Livre de Energia, sua empresa pode escolher o fornecedor,
+                            negociar condições do contrato e economizar na conta de luz, além de ter a possibilidade
+                            de contratar energia de fontes 100% renováveis com certificação.
+                          </div>
+                        </td>
+                        <td>
+                          <img src="imgs/" alt="">
+                        </td>
+                      </tr>
+                      <tr style="height: 60px;"></tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td align="center">
+          <table align="center" border="0" cellpadding="0" cellspacing="0" class="container"
+            style="width:515px;max-width:515px; min-width: 515px; margin: 0; background-color: #fff; border-collapse: collapse;">
+            <tbody>
+              <tr style="height: 30px;"></tr>
+              <tr>
+                <td align="center">
+                  <div
+                    style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 20px; font-weight: 900; line-height: 22px; margin: 0;">
+                    Quer descobrir na prática?
+                  </div>
+                </td>
+              </tr>
+              <tr style="height: 20px;"></tr>
+              <tr>
+                <td align="center">
+                  <div
+                    style="font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 15px; font-weight: 400; line-height: 22px; margin: 0;">
+                    Em menos de 1 minuto você descobre o potencial de economia do seu CNPJ.
+                  </div>
+                </td>
+              </tr>
+              <tr style="height: 25px;"></tr>
+              <tr>
+                <td align="center">
+                  <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td align="center">
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td align="center" bgcolor="#00AAFF" style="background-color: #00AAFF;">
+                              <a href="https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/"
+                                target="_blank"
+                                style="display: inline-block; color: #ffffff; font-family: lato, 'helvetica neue', helvetica, sans-serif; font-size: 16px; font-weight: 900; line-height: 22px; text-decoration: none; padding: 10px 30px; border: 1px solid #00AAFF;">
+                                SIMULE AGORA
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr style="height: 45px;"></tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <!-- FOOTER PADRÃO ENGIE -->
+      <tr>
+        <td align="center" style="padding:40px 0;">
+          <table border="0" cellpadding="0" cellspacing="0" class="container">
+            <tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank">
+                  <img
+                    src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/cd43db7b-ec11-48fe-a0ad-5ca8eb4c8e82.png"
+                    alt="Logo ENGIE" width="80" style="margin-bottom:15px;" />
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td align="center"
+                style="font-family:Verdana, Helvetica, Arial, sans-serif; font-size:11px; color:#959595; line-height:15px;">
+                Este e-mail está sendo enviado por: %%Member_Busname%% <br />
+                %%Member_Addr%%, %%Member_City%%, %%Member_State%%, %%Member_PostalCode%% %%Member_Country%%
+              </td>
+            </tr>
+
+            <tr>
+              <td style="height:10px;"></td>
+            </tr>
+
+            <tr>
+              <td align="center">
+                <a href="http://www.exacttarget.com/privacy-policy" target="_blank"
+                  style="font-size:12px; color:#959595; text-decoration:none; font-weight:bold;">Declarações de
+                  Privacidade</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="height:10px;"></td>
+            </tr>
+
+            <tr>
+              <td align="center"
+                style="font-family:Verdana, Helvetica, Arial, sans-serif; font-size:11px; color:#959595;">
+                Se preferir não receber mais nossos e-mails, você pode cancelar sua inscrição
+                <a href="%%profile_center_url%%" target="_blank" style="color:#959595; font-weight:bold;">clicando
+                  aqui</a>.
+              </td>
+            </tr>
+
+            <tr>
+              <td style="height:20px;"></td>
+            </tr>
+
+            <tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank"
+                  style="font-size:14px; font-weight:bold; color:#009de9; font-family:Arial, Helvetica, sans-serif;">
+                  engie.com.br
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <!-- FIM FOOTER -->
+    </tbody>
+  </table>
+</body>
+
+</html>

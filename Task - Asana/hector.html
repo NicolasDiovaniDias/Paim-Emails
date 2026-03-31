@@ -1,0 +1,193 @@
+%%[
+SET @nome = AttributeValue("FirstName")
+IF EMPTY(@nome) THEN
+SET @nome = "Olá Sr(a)"
+ENDIF
+]%%
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Email Marketing ENGIE</title>
+  <style>
+    body,
+    table,
+    td,
+    a {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      outline: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100% !important;
+      background-color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Responsivo*/
+    @media only screen and (max-width:600px) {
+      .container {
+        width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .mobile-center {
+        text-align: center !important;
+      }
+
+      .mobile-padding {
+        padding: 20px !important;
+      }
+
+      h2 {
+        font-size: 22px !important;
+        line-height: 30px !important;
+      }
+
+      .btn a {
+        font-size: 16px !important;
+        padding: 14px 28px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--BG-background-->
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f5f5f5">
+    <tr>
+      <td align="center">
+        <!--Recipiente/Container-->
+        <table width="640" border="0" cellspacing="0" cellpadding="0" class="container" style="max-width:640px;">
+          <!--Imagem Logo ENGIE acima do hero-->
+          <tr>
+            <td align="center" style="padding:20px 0;">
+              <img
+                src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/0bbeceaf-904a-426b-bdf3-c1a16cc3ed45.png"
+                alt="Imagem destacada" style="display:block; max-width:100%; height:auto; border:0; outline:none;">
+            </td>
+          </tr>
+          <!--hero com img + texto-->
+          <tr>
+            <td
+              background="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/1ce7a314-8d66-4963-a732-37819a14c50a.png"
+              style="background-size: cover;background-position: center; padding: 40px 35px;">
+              <h2 class="hero-text"
+                style="color:#ffffff; font-size:26px; font-weight:bold; margin:0; line-height: 34px;">
+                MAIS ECONOMIA,<br>
+                PREVISIBILIDADE,<br>
+                SUSTENTABILIDADE,<br>
+                PARA SUA EMPRESA.
+              </h2>
+
+              <!--Botão-->
+              <table cellspacing="0" cellpadding="0" style="margin-top:25px;">
+                <tr>
+                  <td bgcolor="#0078d4" class="btn" style="padding:12px 28px; border-radius:4px;">
+                    <a href="%%=RedirectTo('https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/')=%%"
+                      style="color:#ffffff; font-size:16px; font-weight:bold; text-decoration: none;">
+                      SIMULE AGORA
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+          <!--Bloco Branco-->
+          <tr>
+            <td class="mobile-padding"
+              style="padding:35px; background-color: #ffffff; color:#333333; font-size:16px; line-height: 24px;">
+
+
+              <p>%%=v(@nome)=%%,</p>
+
+              <p>Na ENGIE, trabalhamos para liderar a transição para uma economia neutra em carbono com<strong>soluções
+                  que unem eficiência e sustentabilidade</strong>.</p>
+
+              <p>Referência nacional em <strong>geração de energia 100% renovável</strong> e com mais de <strong>25 anos
+                  de experiência no setor energético brasileiro</strong>, estamos presentes no Mercado Livre de Energia
+                desde o seu início no país.</p>
+
+              <p>Por isso, ficamos à disposição para acompanhar sua empresa nessa jornada com mais<strong>segurança e
+                  confiabilidade</strong>.</p>
+
+            </td>
+          </tr>
+          <!--Bloco Azul-->
+          <tr>
+            <td bgcolor="#1c2a63" class="mobile-padding"
+              style="padding:40px 35px; color: #ffffff; font-size: 16px; line-height: 26px;">
+
+              <h2 style="font-size: 22px; margin-top: 0; color: #ffffff;">
+                Por que o Mercado Livre de Energia é a melhor opçãp?
+              </h2>
+
+              <p>No Mercado Livre de Energia, sua empresa pode escolher o fornecedor, negociar condições do contrato e
+                economizar na conta de luz, além de ter a possibilidade de contratar energia de fontes 100% renováveis
+                com certificação.</p>
+
+              <ul style="margin:15px 0 0 20px; padding:0;">
+                <li style="margin-bottom:12px;">
+                  Mais economia: preços competitivos que permitem economia até 3 contas de luz ao ano em comparação ao
+                  Mercado Regulado.
+                </li>
+                <li style="margin-bottom:12px;">
+                  Mais previsibilidade: contratos com preços, prazo e volume negociados.
+                </li>
+                <li>
+                  Gestão fácil de energia: ferramentas que permitem gerenciar informações em poucos cliques.
+                </li>
+              </ul>
+            </td>
+          </tr>
+          <!--CTA Final-->
+          <tr>
+            <td class="mobile-padding"
+              style="padding:35px; background-color: #ffffff; text-align: center; color: #000000;">
+
+              <h2 style="font-size:22px; margin: 0 0 10px;">Quer descobrir na prática?</h2>
+
+              <p style="font-size:16px; margin-bottom:25px;">
+                Em menos de 1 minuto você descobre o potencial de economia do seu CNPJ.
+              </p>
+              <!--Botão Final-->
+              <table cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                  <td bgcolor="#0078d4" class="btn" style="padding:12px; border-radius:4px;">
+                    <a href="%%=RedirectTo('https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/')=%%"
+                      style="color: #ffffff; font-size:16px;font-weight: bold; text-decoration: none;">
+                      SIMULE AGORA
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+        <!--Fim Recipiente/Container-->
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>

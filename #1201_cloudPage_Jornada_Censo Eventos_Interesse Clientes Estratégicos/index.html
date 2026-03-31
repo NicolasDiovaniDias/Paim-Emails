@@ -1,0 +1,674 @@
+%%[
+VAR @submitted, @nome, @email, @telefone, @empresa, @cnpj, @consumo, @jaNoLivre, @optIn
+SET @submitted = RequestParameter("submitted")
+IF @submitted == "true" THEN
+SET @nome = RequestParameter("Nome")
+SET @email = RequestParameter("Email")
+SET @telefone = RequestParameter("Telefone")
+SET @empresa = RequestParameter("Empresa")
+SET @cnpj = RequestParameter("CNPJ")
+SET @consumo = RequestParameter("consumo")
+SET @jaNoLivre = RequestParameter("jaNoLivre")
+SET @optIn = IIF(RequestParameter("optin") == "on", "True", "False")
+UpsertData(
+"automation_jornada_mercado_livre_energia", 1,
+"Email", @email,
+"Nome", @nome,
+"Telefone", @telefone,
+"Empresa", @empresa,
+"CNPJ", @cnpj,
+"ConsumoMensal", @consumo,
+"JaNoMercadoLivre", @jaNoLivre,
+"OptIn", @optIn,
+"DataSubmissao", Now()
+)
+Redirect("https://cloud.energia.engie.com.br/Obrigado")
+ENDIF
+]%%
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENGIE Brasil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon"
+    href="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/c7323474-4c21-4cca-8f06-cd2960e561d8.png"
+    type="image/x-icon">
+</head>
+
+<body>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    header div {
+      width: 100%;
+    }
+
+    header div img {
+      display: block;
+      margin: 10px auto;
+      width: 100px;
+    }
+
+    header nav {
+      width: 100%;
+      background: url('https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/1388e6b4-f2d9-4bd7-94fc-6933ff637796.jpg');
+      background-color: #001a4d;
+      height: 328px;
+      background-position: 100% 45%;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    header nav .text-middle-banner {
+      width: 50%;
+      height: 318px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    header nav .text-middle-banner div {
+      margin: 0 auto;
+      color: white;
+      margin-left: 20%;
+    }
+
+    header nav .text-middle-banner div h1 {
+      font-size: 50px;
+      font-family: "Archivo Narrow", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    header nav .text-middle-banner div p {
+      font-size: 20px;
+      font-family: "Lato", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      margin-top: 5%;
+    }
+
+    header nav .gradient-box {
+      height: 20px;
+      width: 70%;
+      background: linear-gradient(to right, #6BBCEC, #89C3A1);
+      position: relative;
+      bottom: 0;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .left-form,
+    .hide-form {
+      width: 50%;
+      font-family: "Lato", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+    }
+
+    .left-form div {
+      width: 70%;
+      margin: 80px auto;
+    }
+
+    .right-form {
+      width: 50%;
+    }
+
+    .right-form div {
+      width: 85%;
+      margin: 80px auto 30px auto;
+      color: #031756;
+    }
+
+    .right-form div form {
+      width: 70%;
+      padding: 40px;
+      margin: 0 auto;
+      border-radius: 4vh;
+      background-color: white;
+      box-shadow: 0px 3px 5px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    .right-form div h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .right-form div form ol li {
+      list-style: none;
+      margin: 15px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 500;
+      font-size: 17px;
+    }
+
+    .right-form div form ol li .input-type {
+      width: 98%;
+      height: 20px;
+      padding-left: 2%;
+      border-radius: 100px;
+      border: 0.5px solid rgba(0, 0, 0, 0.5)
+    }
+
+    .right-form div form ol li p {
+      margin-bottom: 10px;
+    }
+
+    .right-form div form ol li .label-right {
+      margin-left: 10%;
+    }
+
+
+    label input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    select.input-type {
+      width: 98%;
+      height: 20px;
+      padding-left: 2%;
+      border-radius: 100px;
+      border: 0.5px solid rgba(0, 0, 0, 0.5);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      background-color: #fff;
+      color: #000;
+
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+
+    select.input-type:focus {
+      outline: none;
+      border: 2px solid #009DDD;
+      border-top-left-radius: 100px;
+      border-top-right-radius: 100px;
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+
+    label {
+      font-family: "Lato", sans-serif;
+      font-size: 20px;
+      color: #001a4d;
+      cursor: pointer;
+      display: flex;
+    }
+
+    .li-flex {
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+    }
+
+    label p {
+      margin: 0;
+    }
+
+    span {
+      height: 20px;
+      width: 20px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      margin-right: 10px;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    label input:checked+span {
+      background-color: #6BBCEC;
+      border-color: #6BBCEC;
+    }
+
+    .right-form div form ol li textarea {
+      width: 98%;
+      height: 200px;
+      padding-left: 1%;
+      padding-top: 2px;
+      border-radius: 10px;
+      border: 0.5px solid rgba(0, 0, 0, 0.5);
+    }
+
+    .right-form div form ol li textarea:focus {
+      border: #009DDD 2px solid;
+    }
+
+    #form-button {
+      width: 60%;
+      height: 40px;
+      font-family: "Lato", sans-serif;
+      font-weight: 900;
+      font-style: normal;
+      color: white;
+      background-color: #009DDD;
+      border: none;
+      margin-left: 20%;
+      cursor: pointer;
+    }
+
+    #banner-background {
+      height: 800px;
+      width: 100%;
+      top: 940px;
+      left: 0;
+      object-fit: cover;
+      object-position: left top;
+      position: absolute;
+      z-index: -1;
+    }
+
+    #li_final {
+      display: flex;
+      flex-direction: row;
+    }
+
+    #checkbox_text {
+      color: #4A4A4A;
+      font-size: 11px;
+    }
+
+    .banner-half {
+      position: static;
+      width: 100%;
+      height: 1100px;
+      background-image: url('https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/8416b80d-1850-40c7-8c85-f01356251e9e.png');
+      background-repeat: no-repeat;
+      background-position: left top;
+      background-size: cover;
+      margin-top: -1000px;
+    }
+
+    li select option {
+      width: 100%;
+    }
+
+    .checkbox-group {
+      margin: 30px auto !important;
+      padding: 0;
+    }
+
+    .checkmark {
+      height: 20px;
+      width: 20px;
+      flex-shrink: 0;
+      min-width: 20px;
+      min-height: 20px;
+      background-color: #fff;
+      border-radius: 4px;
+      margin-right: 12px;
+      display: inline-block;
+      vertical-align: middle;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .custom-checkbox {
+      display: flex;
+      align-items: flex-start;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    @media screen and (max-width:950px) {
+      .left-form p {
+        font-size: 19px;
+      }
+    }
+
+    @media screen and (max-width:900px) {
+      .left-form p {
+        font-size: 18px;
+      }
+    }
+
+    @media screen and (max-width:850px) {
+      #banner-background {
+        top: 1000px;
+      }
+    }
+
+    @media screen and (max-width:800px) {
+      .left-form p {
+        font-size: 17px;
+      }
+    }
+
+    @media screen and (max-width:768px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      header nav .gradient-box {
+        display: none;
+      }
+
+      .right-form {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .right-form div {
+        width: 100%;
+        margin: 40px 0;
+      }
+
+      .right-form div form {
+        width: 85%;
+      }
+
+      header nav .text-middle-banner {
+        width: 80%;
+      }
+
+      header nav .text-middle-banner div h1 {
+        font-size: 35px;
+      }
+
+      header nav .text-middle-banner div p {
+        font-size: 18px;
+      }
+
+      .banner-half {
+        margin-top: 0;
+        height: 500px;
+      }
+
+      #form-button {
+        width: 80%;
+        height: 40px;
+        font-family: "Lato", sans-serif;
+        font-weight: 900;
+        font-style: normal;
+        color: white;
+        background-color: #009DDD;
+        border: none;
+        margin-left: 10%;
+        cursor: pointer;
+      }
+
+      .left-form {
+        width: 80%;
+      }
+
+      .left-form p {
+        font-size: 23px;
+        margin-top: 30px;
+      }
+    }
+
+    @media screen and (max-width:425px) {
+      .left-form p {
+        font-size: 19px;
+      }
+
+      .banner-half {
+        margin-top: 0;
+        height: 300px;
+      }
+    }
+
+    @media screen and (max-width:375px) {
+      header nav .text-middle-banner div h1 {
+        font-size: 35px;
+      }
+    }
+
+    @media screen and (min-width:1800px) {
+      .left-form p {
+        font-size: 25px;
+      }
+
+      .right-form div h2 {
+        font-size: 28px;
+      }
+
+      .right-form div form ol li {
+        font-size: 20px;
+      }
+
+      .right-form div form ol li .input-type {
+        height: 25px;
+      }
+
+      #banner-background {
+        top: 800px;
+      }
+
+      .banner-half {
+        margin-top: 0;
+        height: 1200px;
+        margin-top: -900px;
+      }
+    }
+
+    @media screen and (min-width:769px) {
+      .hide-form {
+        display: none;
+        width: 90%;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <img
+        src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/94c350f1-7645-4900-8d48-8af43c0b6491.png"
+        alt="logo ENGIE">
+    </div>
+    <nav>
+      <div class="text-middle-banner">
+        <div>
+          <h1>Vamos planejar nossa próxima jogada juntos?</h1>
+          <p>
+            Queremos convidar você apenas para o que importa.
+          </p>
+        </div>
+      </div>
+      <div class="gradient-box"></div>
+    </nav>
+  </header>
+  <main>
+    <div class="left-form">
+      <div>
+        <p>Para tornar nossos convites mais relevantes, precisamos conhecer seus interesses em eventos e conteúdos.
+          <br>
+          <br>
+          <br>
+          <br>
+          Com essas informações, a <strong>ENGIE</strong> pode personalizar oportunidades como jantares de
+          relacionamento, experiências
+          com
+          o
+          tênis e encontros sobre tendências do setor de energia.
+          <br>
+          <br>
+          <br>
+          <br>
+          O preenchimento é rápido e seus dados serão usados apenas para essa finalidade, com segurança e respeito à sua
+          decisão.
+        </p>
+      </div>
+    </div>
+    <div class="right-form">
+      <div>
+
+        <form method="post" action="%%=RequestParameter('PAGEURL')=%%">
+          <input type="hidden" name="submitted" value="true">
+
+          <h2>Preencha abaixo e escolha suas preferências.</h2>
+          <ol>
+            <li>
+              <p>Nome completo * </p>
+              <input class="input-type" type="text" name="nome" required>
+            </li>
+            <li>
+              <p>E-mail * </p>
+              <input class="input-type" type="email" name="email" required>
+            </li>
+            <li>
+              <p>Telefone</p>
+              <input class="input-type" type="text" name="telefone" required>
+            </li>
+            <li>
+              <p>Empresa</p>
+              <input class="input-type" type="text" name="empresa" required>
+            </li>
+            <li>
+              <p>Cargo</p>
+              <input class="input-type" type="text" name="cargo" required>
+            </li>
+            <li>
+              <p>Estado</p>
+              <select class="input-type" name="estado" required>
+                <option value="">Selecione</option>
+                <option value="AC">Acre</option>
+                <option value="AL">Alagoas</option>
+                <option value="AP">Amapá</option>
+                <option value="AM">Amazonas</option>
+                <option value="BA">Bahia</option>
+                <option value="CE">Ceará</option>
+                <option value="DF">Distrito Federal</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="GO">Goiás</option>
+                <option value="MA">Maranhão</option>
+                <option value="MT">Mato Grosso</option>
+                <option value="MS">Mato Grosso do Sul</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="PA">Pará</option>
+                <option value="PB">Paraíba</option>
+                <option value="PR">Paraná</option>
+                <option value="PE">Pernambuco</option>
+                <option value="PI">Piauí</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="RN">Rio Grande do Norte</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="RO">Rondônia</option>
+                <option value="RR">Roraima</option>
+                <option value="SC">Santa Catarina</option>
+                <option value="SP">São Paulo</option>
+                <option value="SE">Sergipe</option>
+                <option value="TO">Tocantins</option>
+              </select>
+            </li>
+            <li class="checkbox-section">
+              <p>Tipo de evento (Selecione um ou mais)</p>
+              <div class="checkbox-group">
+
+                <label class="custom-checkbox">
+                  <input type="checkbox" name="tipoEvento" value="Eventos esportivos">
+                  <span class="checkmark"></span>
+                  <p>Eventos esportivos (competições de tênis)</p>
+                </label>
+
+                <label class="custom-checkbox">
+                  <input type="checkbox" name="tipoEvento" value="Meligeni">
+                  <span class="checkmark"></span>
+                  <p>Experiências com Fernando Meligeni (clínicas)</p>
+                </label>
+
+                <label class="custom-checkbox">
+                  <input type="checkbox" name="tipoEvento" value="Jantares">
+                  <span class="checkmark"></span>
+                  <p>Jantares de negócios</p>
+                </label>
+
+                <label class="custom-checkbox">
+                  <input type="checkbox" name="tipoEvento" value="Conteúdo exclusivo">
+                  <span class="checkmark"></span>
+                  <p>Eventos com conteúdo exclusivo</p>
+                </label>
+
+                <label class="custom-checkbox">
+                  <input type="checkbox" name="tipoEvento" value="Sem interesse" id="limpar">
+                  <span class="checkmark"></span>
+                  <p>Não tenho interesse em ser convidado para eventos</p>
+                </label>
+
+              </div>
+            </li>
+            <li>
+              <p style="margin-top: 15px;">Tem interesse específico por tênis?</p>
+            </li>
+            <li class="li-flex">
+              <label class="label-left">
+                <input type="radio" name="interesseTenis" value="on" required>
+                <span></span>
+                <p>Sim</p>
+              </label>
+
+              <label>
+                <input type="radio" name="interesseTenis" value="off" required>
+                <span></span>
+                <p>Não</p>
+              </label>
+            </li>
+            <li>
+              <p>Tem interesse por outros esportes? Se sim, quais?</p>
+              <textarea id="mensagem" name="interesseEsportes"></textarea>
+            </li>
+            <li id="li_final">
+              <label id="label_checkbox">
+                <input type="checkbox" name="optIn" value="on" required>
+                <span></span>
+              </label>
+              <p id="checkbox_text">Eu aceito receber comunicações dos produtos da ENGIE pelos canais acima informados.
+                Ao fornecer meus dados, eu concordo com a Política de Privacidade.</p>
+            </li>
+
+            <li>
+              <input type="submit" id="form-button" value="ENVIAR">
+            </li>
+          </ol>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div class="banner-half"></div>
+  <script>
+    const checkboxes = document.querySelectorAll('input[name="tipoEvento"]');
+    const botaoLimpar = document.getElementById('limpar');
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener('change', function () {
+        if (this === botaoLimpar && this.checked) {
+          checkboxes.forEach((other) => {
+            if (other !== botaoLimpar) other.checked = false;
+          });
+        } else if (this !== botaoLimpar && this.checked) {
+          botaoLimpar.checked = false;
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

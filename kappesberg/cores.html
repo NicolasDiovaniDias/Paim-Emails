@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paleta de Cores Interativa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 900px;
+        }
+        .color-card {
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+        .color-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .swatch {
+            height: 120px;
+            width: 100%;
+        }
+        .info {
+            padding: 15px;
+            background: white;
+        }
+        .hex {
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+            color: #555;
+        }
+        .name {
+            font-size: 0.9em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        /* Notificação de cópia */
+        #toast {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            bottom: 30px;
+            font-size: 14px;
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 1.5s;
+        }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+<div class="container" id="palette">
+    </div>
+
+<div id="toast">Código copiado!</div>
+
+<script>
+    const colors = [
+        { hex: "#E11931", name: "Rubi Intenso" },
+        { hex: "#F6BD22", name: "Âmbar Solar" },
+        { hex: "#FFFFFF", name: "Branco Absoluto" },
+        { hex: "#FFFACC", name: "Creme de Seda" },
+        { hex: "#9F9FA0", name: "Cinza Urbano" }
+    ];
+
+    const paletteContainer = document.getElementById('palette');
+    const toast = document.getElementById('toast');
+
+    colors.forEach(color => {
+        const card = document.createElement('div');
+        card.className = 'color-card';
+        card.onclick = () => copyToClipboard(color.hex);
+
+        card.innerHTML = `
+            <div class="swatch" style="background-color: ${color.hex}"></div>
+            <div class="info">
+                <span class="name">${color.name}</span>
+                <span class="hex">${color.hex}</span>
+            </div>
+        `;
+        paletteContainer.appendChild(card);
+    });
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
